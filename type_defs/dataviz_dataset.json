@@ -1,0 +1,103 @@
+{
+  "name": "dataviz_dataset",
+  "superTypes": ["DataSet"],
+  "attributeDefs": [
+    {
+      "name": "id",
+      "typeName": "long",
+      "isOptional": false,
+      "isUnique": true,
+      "description": "Unique identifier for the dataset in DataViz"
+    },
+    {
+      "name": "created",
+      "typeName": "date",
+      "isOptional": true,
+      "description": "Creation timestamp of the dataset"
+    },
+    {
+      "name": "createdBy",
+      "typeName": "string",
+      "isOptional": true,
+      "description": "User who created the dataset"
+    },
+    {
+      "name": "updated",
+      "typeName": "date",
+      "isOptional": true,
+      "description": "Last update timestamp of the dataset"
+    },
+    {
+      "name": "updatedBy",
+      "typeName": "string",
+      "isOptional": true,
+      "description": "User who last updated the dataset"
+    },
+    {
+      "name": "type",
+      "typeName": "string",
+      "isOptional": true,
+      "description": "Type of dataset, e.g., singletable, join, custom_sql"
+    },
+    {
+      "name": "detail",
+      "typeName": "string",
+      "isOptional": true,
+      "description": "Detailed information about the dataset, e.g., underlying table name, SQL query"
+    },
+    {
+      "name": "dataConnectionId",
+      "typeName": "long",
+      "isOptional": true,
+      "description": "ID of the data connection in DataViz"
+    },
+    {
+      "name": "dataConnectionName",
+      "typeName": "string",
+      "isOptional": true,
+      "description": "Name of the data connection in DataViz"
+    },
+    {
+      "name": "logicalViewName",
+      "typeName": "string",
+      "isOptional": true,
+      "description": "Logical view name, if applicable (your 'lvname')"
+    },
+    {
+      "name": "sourceTables",
+      "typeName": "array<DataSet>",
+      "isOptional": true,
+      "relationshipType": "ASSOCIATION",
+      "isUnique": false,
+      "valuesMinCount": 0,
+      "valuesMaxCount": -1,
+      "description": "The underlying source tables or datasets used by this DataViz dataset.",
+      "relationshipAttributeDefs": [
+        {
+          "name": "datavizDatasets",
+          "typeName": "array<dataviz_dataset>",
+          "isOptional": true,
+          "description": "DataViz datasets that consume this source table."
+        }
+      ]
+    },
+    {
+      "name": "sourceColumns",
+      "typeName": "array<DataSet>",
+      "isOptional": true,
+      "relationshipType": "ASSOCIATION",
+      "isUnique": false,
+      "valuesMinCount": 0,
+      "valuesMaxCount": -1,
+      "description": "The underlying columns from source tables used by this DataViz dataset.",
+      "relationshipAttributeDefs": [
+        {
+          "name": "datavizDatasetsUsingColumn",
+          "typeName": "array<dataviz_dataset>",
+          "isOptional": true,
+          "description": "DataViz datasets that consume this column."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "name": "dataviz_visual",
+  "superTypes": ["DataSet"],
+  "attributeDefs": [
+    { "name": "id", "typeName": "long", "isOptional": false, "isUnique": true },
+    {
+      "name": "type",
+      "typeName": "string",
+      "isOptional": true,
+      "description": "e.g., dashboard, chart"
+    },
+    { "name": "created", "typeName": "date", "isOptional": true },
+    { "name": "createdBy", "typeName": "string", "isOptional": true },
+    { "name": "updated", "typeName": "date", "isOptional": true },
+    { "name": "updatedBy", "typeName": "string", "isOptional": true },
+    {
+      "name": "datasetId",
+      "typeName": "long",
+      "isOptional": true,
+      "description": "Original dataset ID in DataViz"
+    },
+    {
+      "name": "datasetName",
+      "typeName": "string",
+      "isOptional": true,
+      "description": "Original dataset name in DataViz"
+    },
+    {
+      "name": "dataConnectionName",
+      "typeName": "string",
+      "isOptional": true,
+      "description": "Name of the data connection in DataViz"
+    },
+    { "name": "permissions", "typeName": "array<string>", "isOptional": true },
+    {
+      "name": "associatedWorkspace",
+      "typeName": "dataviz_workspace",
+      "isOptional": true,
+      "relationshipType": "ASSOCIATION",
+      "isUnique": false,
+      "valuesMinCount": 0,
+      "relationshipAttributeDefs": [
+        {
+          "name": "workspace",
+          "typeName": "dataviz_visual",
+          "isOptional": true
+        },
+        {
+          "name": "visuals",
+          "typeName": "dataviz_workspace",
+          "isOptional": true
+        }
+      ]
+    },
+    {
+      "name": "usesDataset",
+      "typeName": "dataviz_dataset",
+      "isOptional": true,
+      "relationshipType": "ASSOCIATION",
+      "isUnique": false,
+      "valuesMinCount": 0,
+      "valuesMaxCount": 1,
+      "description": "The specific DataViz dataset entity this visual is built upon.",
+      "relationshipAttributeDefs": [
+        {
+          "name": "usedByVisuals",
+          "typeName": "array<dataviz_visual>",
+          "isOptional": true,
+          "description": "DataViz visuals that are built on or use this dataset."
+        }
+      ]
+    }
+  ]
+}

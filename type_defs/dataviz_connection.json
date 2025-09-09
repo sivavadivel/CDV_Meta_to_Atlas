@@ -1,0 +1,12 @@
+{
+  "name": "dataviz_connection",
+  "superTypes": ["DataSet"],
+  "attributeDefs": [
+    {
+      "name": "id",
+      "typeName": "long",
+      "isOptional": false,
+      "isUnique": true
+    }
+  ]
+}

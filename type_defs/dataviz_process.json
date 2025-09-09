@@ -1,0 +1,12 @@
+{
+    "name": "dataviz_process",
+    "superTypes": ["Process"],
+    "attributeDefs": [
+        {
+            "name": "query_id",
+            "typeName": "string",
+            "isOptional": true,
+            "description": "Identifier for the query or job that performs the access"
+        }
+    ]
+}

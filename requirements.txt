@@ -1,0 +1,9 @@
+# requirements.txt
+#
+# This file lists the external Python libraries required for this project.
+# It can be used to install all dependencies using pip:
+# pip install -r requirements.txt
+
+requests>=2.28.1        # For making HTTP requests to DataViz and Atlas APIs
+python-dotenv>=1.0.0    # For loading environment variables from the .env file
+python-dateutil>=2.8.2  # For robust date/time string parsing (used for epoch conversion)
